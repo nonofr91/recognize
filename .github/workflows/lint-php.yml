@@ -33,7 +33,15 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Get version matrix
         id: versions
-        uses: icewind1991/nextcloud-version-matrix@58becf3b4bb6dc6cef677b15e2fd8e7d48c0908f # v1.0.0
+        run: |
+          echo "php-min=8.3" >> "$GITHUB_OUTPUT"
+          echo "php-min-id=80300" >> "$GITHUB_OUTPUT"
+          echo "php-max=8.6" >> "$GITHUB_OUTPUT"
+          echo "php-available=8.6" >> "$GITHUB_OUTPUT"
+          echo "branches-max=master" >> "$GITHUB_OUTPUT"
+          echo 'branches-max-list=["master"]' >> "$GITHUB_OUTPUT"
+          echo 'php-available-list=["8.6"]' >> "$GITHUB_OUTPUT"
+          echo 'php-versions=["8.3","8.4","8.5","8.6"]' >> "$GITHUB_OUTPUT"
 
   php-lint:
     runs-on: ubuntu-latest
